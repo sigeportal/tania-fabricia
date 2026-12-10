@@ -1,0 +1,42 @@
+name: Deploy Admin Panel
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'adm_delivery_portal/**'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: adm_delivery_portal
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build web
+        run: flutter build web --release
+
+      - name: Deploy to Firebase
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: '${{ secrets.GITHUB_TOKEN }}'
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_ADMIN  }}'
+          projectId: ${{ secrets.FIREBASE_PROJECT_ID_ADMIN }}
+          channelId: live
+          entryPoint: adm_delivery_portal
+        env:
+          FIREBASE_CLI_EXPERIMENTS: webframeworks

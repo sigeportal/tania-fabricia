@@ -1,0 +1,18 @@
+# Ignorar pasta Dados e o arquivo logo.png
+Dados/
+Dados/ZERADO/
+adm-daniel-lanches-firebase-adminsdk-fbsvc-5d47934ba2.json
+daniel-lanches-fatsul-firebase-adminsdk-fbsvc-867419baf2.json
+
+# Credenciais e variaveis de ambiente
+docs/dados mercado pago tania fabricia.txt
+docs/Dados correios.txt
+**/.env
+**/.env.local
+**/.env.*.local
+!**/.env.example
+
+# Firebase hosting cache e bancos Firebird
+**/.firebase/
+*.fdb
+*.FDB
